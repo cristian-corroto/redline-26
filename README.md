@@ -12,7 +12,8 @@
 ![Datos](https://img.shields.io/badge/datos-en%20tiempo%20real-07070A?style=for-the-badge&labelColor=FF8A00)
 
 ![HTML · CSS · JS](https://img.shields.io/badge/HTML·CSS·JS-sin%20compilar-07070A?style=for-the-badge&logo=javascript&logoColor=FFC21A)
-![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages%20·%20KV-07070A?style=for-the-badge&logo=cloudflare&logoColor=F38020)
+![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-07070A?style=for-the-badge&logo=github&logoColor=F4F1EC)
+![Cloudflare Pages](https://img.shields.io/badge/réplica-Cloudflare%20Pages%20·%20KV-07070A?style=for-the-badge&logo=cloudflare&logoColor=F38020)
 ![GitHub Actions](https://img.shields.io/badge/GitHub-Actions-07070A?style=for-the-badge&logo=githubactions&logoColor=2088FF)
 ![GSAP](https://img.shields.io/badge/GSAP-ScrollTrigger-07070A?style=for-the-badge&logo=greensock&logoColor=88CE02)
 ![Three.js](https://img.shields.io/badge/Three.js-WebGL-07070A?style=for-the-badge&logo=threedotjs&logoColor=F4F1EC)
@@ -69,18 +70,19 @@ REDLINE/26 sigue el **Mundial de MotoGP, Moto2 y Moto3** en cinco páginas: inic
 
 ## Cómo funciona por dentro
 
-<img src=".github/readme/arquitectura.webp" alt="Arquitectura: una tarea programada en GitHub Actions lee la API pública de resultados, motogp.mjs calcula la temporada y la guarda en Cloudflare KV; la web la pide a /api/season y live.js genera datos y titulares para las 5 páginas; si la API cae, usa una copia de respaldo." width="100%">
+<img src=".github/readme/arquitectura.webp" alt="Arquitectura: una tarea programada en GitHub Actions lee la API pública de resultados, motogp.mjs calcula la temporada y la publica como archivo en GitHub Pages, con una réplica en Cloudflare; la web la pide a /api/season y live.js genera datos y titulares para las 5 páginas; si la API cae, usa una copia de respaldo." width="100%">
 
 ### Decisiones técnicas
 
 | Principio | Cómo se cumple |
 |---|---|
-| **Cero mantenimiento** | Los resultados no viven en el código: un proceso programado en GitHub Actions los pide a la API, los calcula y los guarda en Cloudflare KV. Publicar solo hace falta si cambia el diseño. |
-| **Respetuosa con la fuente** | La API se consulta en un horario fijo (cada 30 minutos en fin de semana de carrera, cada 6 horas el resto), haya las visitas que haya. Los visitantes leen la copia guardada en Cloudflare, que responde al instante. |
+| **Cero mantenimiento** | Los resultados no viven en el código: un proceso programado en GitHub Actions los pide a la API, los calcula y los publica junto a la web en `/api/season`. Nadie tiene que tocar el código tras cada carrera. |
+| **Respetuosa con la fuente** | La API se consulta en un horario fijo (cada 30 minutos en fin de semana de carrera, cada 6 horas el resto), haya las visitas que haya. Los visitantes leen la copia publicada, que responde al instante. |
 | **Tres niveles de respaldo** | API en vivo → última copia guardada en el navegador → copia incluida en la web. |
+| **Dos proveedores** | Se publica a la vez en GitHub Pages (principal) y en Cloudflare Pages con Functions y KV (réplica). Si uno falla o lo bloquean, basta con cambiar el DNS. |
 | **Casos raros contemplados** | Banderas rojas con nueva salida, carreras canceladas y el final de temporada. |
 | **Sin compilar** | HTML, CSS y JavaScript con módulos ES. Las librerías van en local, sin depender de CDN. |
-| **Rápida y segura** | Cabeceras de seguridad, librerías en caché un año y el resto revalidado en cada visita. |
+| **Rápida y segura** | HTTPS obligatorio, sin dependencias externas en tiempo de ejecución y librerías servidas desde el propio dominio. |
 | **Accesible** | Contraste AA en los textos secundarios y animaciones reducidas para quien tenga activado «reducir movimiento» en su sistema. |
 | **Sin material oficial** | Ni logos ni fotos: el trazado de la portada es una ilustración. |
 
@@ -96,7 +98,7 @@ REDLINE/26 sigue el **Mundial de MotoGP, Moto2 y Moto3** en cinco páginas: inic
 
 ## Tecnologías
 
-**HTML** · **CSS** · **JavaScript** (módulos ES) · **Cloudflare Pages Functions + KV** · **GitHub Actions** · API REST · GSAP + ScrollTrigger · Lenis · Three.js (WebGL) · SVG
+**HTML** · **CSS** · **JavaScript** (módulos ES) · **GitHub Actions** · **GitHub Pages** · Cloudflare Pages Functions + KV (réplica) · API REST · GSAP + ScrollTrigger · Lenis · Three.js (WebGL) · SVG
 
 ## Estructura
 
@@ -107,9 +109,10 @@ js/live.js                 carga /api/season (o la copia) y genera los titulares
 js/home.js, calendario.js, resultados.js, clasificacion.js, circuitos.js
 js/effects.js · fx3d.js    scroll suave, textos animados y partículas WebGL
 js/transition.js           cortinilla entre páginas
-functions/api/season.js    función /api/season (lee los datos de Cloudflare KV)
+functions/api/season.js    función /api/season de la réplica (lee los datos de Cloudflare KV)
 lib/motogp.mjs             lectura de la API y cálculos
-scripts/publish-season.mjs publica los datos en KV (GitHub Actions, programado)
+scripts/write-season.mjs   genera /api/season para GitHub Pages (GitHub Actions, programado)
+scripts/publish-season.mjs publica los datos en KV para la réplica (GitHub Actions, programado)
 scripts/build.mjs          prepara dist/ para publicar
 scripts/snapshot.mjs       regenera la copia de respaldo
 ```
@@ -120,7 +123,7 @@ scripts/snapshot.mjs       regenera la copia de respaldo
 python -m http.server 8080    # y abre http://localhost:8080
 ```
 
-En local, sin la función de Cloudflare, la web usa la copia de respaldo.
+En local, sin `/api/season`, la web usa la copia de respaldo.
 
 ## Autor
 

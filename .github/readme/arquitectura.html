@@ -55,7 +55,7 @@
     <div class="diagram-container">
     <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="arquitectura-title arquitectura-desc">
       <title id="arquitectura-title">REDLINE/26: cómo se mantiene sola</title>
-      <desc id="arquitectura-desc">Una tarea programada en GitHub Actions lee la API pública de resultados, calcula la temporada y la guarda en Cloudflare KV; la web la lee de ahí y, si falla, usa una copia de respaldo.</desc>
+      <desc id="arquitectura-desc">Una tarea programada en GitHub Actions lee la API pública de resultados, calcula la temporada y la publica como archivo estático en GitHub Pages, con una réplica en Cloudflare; la web la lee de ahí y, si falla, usa una copia de respaldo.</desc>
       <defs>
         <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
           <circle cx="1" cy="1" r="0.9" fill="rgba(244,241,236,0.09)"/>
@@ -74,8 +74,9 @@
       <text x="296" y="77" fill="#9a9aa6" font-size="8" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.14em">GITHUB ACTIONS</text>
 
       <rect x="392" y="192" width="176" height="240" rx="8" fill="rgba(244,241,236,0.02)" stroke="rgba(244,241,236,0.12)" stroke-width="0.8"/>
-      <rect x="444" y="196" width="72" height="12" rx="2" fill="#07070a"/>
-      <text x="480" y="205" fill="#9a9aa6" font-size="8" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.14em">CLOUDFLARE</text>
+      <rect x="432" y="196" width="96" height="12" rx="2" fill="#07070a"/>
+      <text x="480" y="205" fill="#9a9aa6" font-size="8" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.14em">GITHUB PAGES</text>
+      <text x="480" y="448" fill="#9a9aa6" font-size="8" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">réplica: Cloudflare Pages + KV</text>
 
       <rect x="576" y="192" width="360" height="240" rx="8" fill="rgba(244,241,236,0.02)" stroke="rgba(244,241,236,0.12)" stroke-width="0.8"/>
       <rect x="720" y="196" width="72" height="12" rx="2" fill="#07070a"/>
@@ -108,7 +109,7 @@
       <rect x="232" y="104" width="32" height="12" rx="2" fill="transparent" stroke="rgba(244,241,236,0.40)" stroke-width="0.8"/>
       <text x="248" y="113" fill="#f4f1ec" font-size="7" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CRON</text>
       <text x="296" y="133" fill="#f4f1ec" font-size="12" font-weight="600" font-family="'Inter', sans-serif" text-anchor="middle">Tarea programada</text>
-      <text x="296" y="149" fill="#9a9aa6" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">publish-season.mjs</text>
+      <text x="296" y="149" fill="#9a9aa6" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">write-season.mjs</text>
 
       <!-- Nodo: motor de cálculo (focal) -->
       <rect x="224" y="224" width="144" height="64" rx="6" fill="#07070a"/>
@@ -121,17 +122,17 @@
       <!-- Nodo: KV (almacén) -->
       <rect x="408" y="224" width="144" height="64" rx="6" fill="#07070a"/>
       <rect x="408" y="224" width="144" height="64" rx="6" fill="rgba(244,241,236,0.05)" stroke="#9a9aa6" stroke-width="1"/>
-      <rect x="416" y="232" width="24" height="12" rx="2" fill="transparent" stroke="rgba(154,154,166,0.50)" stroke-width="0.8"/>
-      <text x="428" y="241" fill="#9a9aa6" font-size="7" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">KV</text>
-      <text x="480" y="261" fill="#f4f1ec" font-size="12" font-weight="600" font-family="'Inter', sans-serif" text-anchor="middle">Copia guardada</text>
+      <rect x="416" y="232" width="28" height="12" rx="2" fill="transparent" stroke="rgba(154,154,166,0.50)" stroke-width="0.8"/>
+      <text x="430" y="241" fill="#9a9aa6" font-size="7" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">JSON</text>
+      <text x="480" y="261" fill="#f4f1ec" font-size="12" font-weight="600" font-family="'Inter', sans-serif" text-anchor="middle">Copia publicada</text>
       <text x="480" y="277" fill="#9a9aa6" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">datos de la temporada</text>
 
       <!-- Nodo: función /api/season -->
       <rect x="408" y="352" width="144" height="64" rx="6" fill="#07070a"/>
       <rect x="408" y="352" width="144" height="64" rx="6" fill="#14141b" stroke="#f4f1ec" stroke-width="1"/>
       <rect x="416" y="360" width="24" height="12" rx="2" fill="transparent" stroke="rgba(244,241,236,0.40)" stroke-width="0.8"/>
-      <text x="428" y="369" fill="#f4f1ec" font-size="7" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">FN</text>
-      <text x="480" y="389" fill="#f4f1ec" font-size="12" font-weight="600" font-family="'Inter', sans-serif" text-anchor="middle">API propia</text>
+      <text x="428" y="369" fill="#f4f1ec" font-size="7" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">API</text>
+      <text x="480" y="389" fill="#f4f1ec" font-size="12" font-weight="600" font-family="'Inter', sans-serif" text-anchor="middle">API estática</text>
       <text x="480" y="405" fill="#9a9aa6" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">/api/season</text>
 
       <!-- Nodo: copia de respaldo (opcional) -->
