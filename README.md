@@ -8,15 +8,15 @@
 
 <br>
 
-[![Ver la web](https://img.shields.io/badge/ver%20la%20web-redline.cristiancorroto.com-07070A?style=for-the-badge&labelColor=FF2D1F)](https://redline.cristiancorroto.com/)
-![Datos](https://img.shields.io/badge/datos-en%20tiempo%20real-07070A?style=for-the-badge&labelColor=FF8A00)
+[![Ver la web](.github/readme/insignias/ver-la-web-redline-cristiancorroto-com-0-29b0.svg)](https://redline.cristiancorroto.com/)
+![Datos](.github/readme/insignias/datos-en-tiempo-real-07070a-bd2b.svg)
 
-![HTML · CSS · JS](https://img.shields.io/badge/HTML·CSS·JS-sin%20compilar-07070A?style=for-the-badge&logo=javascript&logoColor=FFC21A)
-![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-07070A?style=for-the-badge&logo=github&logoColor=F4F1EC)
-![Cloudflare Pages](https://img.shields.io/badge/réplica-Cloudflare%20Pages%20·%20KV-07070A?style=for-the-badge&logo=cloudflare&logoColor=F38020)
-![GitHub Actions](https://img.shields.io/badge/GitHub-Actions-07070A?style=for-the-badge&logo=githubactions&logoColor=2088FF)
-![GSAP](https://img.shields.io/badge/GSAP-ScrollTrigger-07070A?style=for-the-badge&logo=greensock&logoColor=88CE02)
-![Three.js](https://img.shields.io/badge/Three.js-WebGL-07070A?style=for-the-badge&logo=threedotjs&logoColor=F4F1EC)
+![HTML · CSS · JS](.github/readme/insignias/htmlcssjs-sin-compilar-07070a-b70b.svg)
+![GitHub Pages](.github/readme/insignias/github-pages-07070a-d45c.svg)
+![Cloudflare Pages](.github/readme/insignias/rplica-cloudflare-pages-kv-07070a-3441.svg)
+![GitHub Actions](.github/readme/insignias/github-actions-07070a-2b60.svg)
+![GSAP](.github/readme/insignias/gsap-scrolltrigger-07070a-4a2a.svg)
+![Three.js](.github/readme/insignias/three-js-webgl-07070a-73a9.svg)
 
 </div>
 
